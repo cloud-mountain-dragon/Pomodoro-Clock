@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="light" data-mode="focus">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Focus · 番茄钟与今日待办</title>
+  <link
+    rel="icon"
+    type="image/svg+xml"
+    href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='17' r='11' fill='%23D6524C'/%3E%3Cpath d='M16 5c2.2 0 4 1.3 4.8 3.2-1.8-.4-3.4-.2-4.8.8-1.4-1-3-1.2-4.8-.8C12 6.3 13.8 5 16 5Z' fill='%2346886D'/%3E%3C/svg%3E"
+  />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <header class="topbar">
+      <div class="brand">
+        <span class="brand-mark" aria-hidden="true"></span>
+        <div class="brand-text">
+          <h1 class="brand-title">Focus</h1>
+          <span class="brand-divider" aria-hidden="true">·</span>
+          <time id="currentDate" class="brand-date"></time>
+        </div>
+      </div>
+
+      <div class="topbar-actions">
+        <button
+          id="soundToggleBtn"
+          type="button"
+          class="icon-btn"
+          aria-label="切换提示音"
+          aria-pressed="true"
+          title="提示音：已开启"
+        >
+          <svg class="icon icon-sound-on" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
+            <path d="M15.54 8.46a5 5 0 0 1 0 7.07"></path>
+            <path d="M19.07 4.93a10 10 0 0 1 0 14.14"></path>
+          </svg>
+          <svg class="icon icon-sound-off" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
+            <line x1="23" y1="9" x2="17" y2="15"></line>
+            <line x1="17" y1="9" x2="23" y2="15"></line>
+          </svg>
+        </button>
+
+        <button
+          id="themeToggleBtn"
+          type="button"
+          class="icon-btn"
+          aria-label="切换浅色或深色主题"
+          title="切换深色模式"
+        >
+          <svg class="icon icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="4"></circle>
+            <path d="M12 2v2"></path>
+            <path d="M12 20v2"></path>
+            <path d="m4.93 4.93 1.41 1.41"></path>
+            <path d="m17.66 17.66 1.41 1.41"></path>
+            <path d="M2 12h2"></path>
+            <path d="M20 12h2"></path>
+            <path d="m6.34 17.66-1.41 1.41"></path>
+            <path d="m19.07 4.93-1.41 1.41"></path>
+          </svg>
+          <svg class="icon icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"></path>
+          </svg>
+        </button>
+      </div>
+    </header>
+
+    <main class="workspace">
+      <!-- Left Column: Pomodoro Timer -->
+      <section class="card timer-card" aria-label="番茄钟">
+        <div class="mode-tabs" role="tablist" aria-label="计时模式">
+          <button
+            type="button"
+            class="mode-tab is-active"
+            role="tab"
+            aria-selected="true"
+            data-mode="focus"
+          >
+            专注 <span class="tab-duration">25:00</span>
+          </button>
+          <button
+            type="button"
+            class="mode-tab"
+            role="tab"
+            aria-selected="false"
+            data-mode="break"
+          >
+            短休息 <span class="tab-duration">05:00</span>
+          </button>
+        </div>
+
+        <div class="timer-stage">
+          <div class="timer-dial">
+            <svg class="timer-svg" viewBox="0 0 260 260" aria-hidden="true">
+              <circle
+                class="timer-track"
+                cx="130"
+                cy="130"
+                r="116"
+              ></circle>
+              <circle
+                id="progressRing"
+                class="timer-progress"
+                cx="130"
+                cy="130"
+                r="116"
+                transform="rotate(-90 130 130)"
+              ></circle>
+            </svg>
+            <div class="timer-readout">
+              <div id="timerDisplay" class="timer-digits" aria-label="剩余时间">25:00</div>
+              <div id="timerStatusLabel" class="timer-status">准备专注</div>
+            </div>
+          </div>
+
+          <div id="completionBanner" class="completion-banner" role="status" aria-live="polite" hidden>
+            <div class="completion-info">
+              <span class="completion-dot" aria-hidden="true"></span>
+              <span id="completionMessage" class="completion-text">本轮专注已完成</span>
+            </div>
+            <div class="completion-actions">
+              <button id="nextPhaseBtn" type="button" class="btn-banner-action">开始 5 分钟休息</button>
+              <button id="dismissBannerBtn" type="button" class="btn-banner-close" aria-label="关闭提示">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <line x1="18" y1="6" x2="6" y2="18"></line>
+                  <line x1="6" y1="6" x2="18" y2="18"></line>
+                </svg>
+              </button>
+            </div>
+          </div>
+
+          <div class="timer-controls">
+            <button id="startPauseBtn" type="button" class="btn btn-primary">
+              <svg class="btn-icon icon-play" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                <path d="M8 5.14v13.72a1 1 0 0 0 1.53.85l10.6-6.86a1 1 0 0 0 0-1.7L9.53 4.29A1 1 0 0 0 8 5.14Z"></path>
+              </svg>
+              <svg class="btn-icon icon-pause" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                <rect x="6" y="4.5" width="4.5" height="15" rx="1.2"></rect>
+                <rect x="13.5" y="4.5" width="4.5" height="15" rx="1.2"></rect>
+              </svg>
+              <span id="startPauseLabel">开始专注</span>
+            </button>
+
+            <button id="resetBtn" type="button" class="btn btn-secondary" title="重置当前倒计时">
+              <svg class="btn-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M3 12a9 9 0 1 0 3-6.7L3 8"></path>
+                <path d="M3 3v5h5"></path>
+              </svg>
+              <span>重置</span>
+            </button>
+          </div>
+        </div>
+
+        <footer class="pomo-stats" aria-label="今日专注统计">
+          <span class="pomo-stats-label">今日已完成番茄</span>
+          <div class="pomo-stats-value">
+            <div id="pomoDots" class="pomo-dots" aria-hidden="true"></div>
+            <span id="pomoCount" class="pomo-count">0 个</span>
+          </div>
+        </footer>
+      </section>
+
+      <!-- Right Column: Today's Todos -->
+      <section class="card todo-card" aria-label="今日待办">
+        <div class="todo-header">
+          <h2 class="card-title">今日待办</h2>
+          <span id="todoSummary" class="todo-summary">0 项未完成</span>
+        </div>
+
+        <form id="todoForm" class="todo-form" novalidate>
+          <input
+            id="todoInput"
+            class="todo-input"
+            type="text"
+            placeholder="添加待办，按回车保存..."
+            maxlength="160"
+            autocomplete="off"
+            aria-label="新增待办事项"
+          />
+          <button type="submit" class="btn btn-add">添加</button>
+        </form>
+
+        <div class="todo-toolbar">
+          <div class="filter-tabs" role="tablist" aria-label="待办筛选">
+            <button type="button" class="filter-tab is-active" role="tab" aria-selected="true" data-filter="all">
+              全部
+            </button>
+            <button type="button" class="filter-tab" role="tab" aria-selected="false" data-filter="active">
+              未完成
+            </button>
+            <button type="button" class="filter-tab" role="tab" aria-selected="false" data-filter="completed">
+              已完成
+            </button>
+          </div>
+
+          <button id="clearCompletedBtn" type="button" class="btn-text" hidden>
+            清除已完成
+          </button>
+        </div>
+
+        <div class="todo-list-wrap">
+          <ul id="todoList" class="todo-list" aria-label="待办列表"></ul>
+
+          <div id="todoEmpty" class="todo-empty" hidden>
+            <svg class="empty-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <rect x="4" y="4" width="16" height="16" rx="4"></rect>
+              <path d="m9 12 2 2 4-4"></path>
+            </svg>
+            <p id="todoEmptyText" class="empty-title">今天还没有待办事项</p>
+            <p id="todoEmptyHint" class="empty-hint">写下第一件最重要的事，开启专注节奏</p>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>

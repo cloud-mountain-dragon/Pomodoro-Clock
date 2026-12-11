@@ -1,0 +1,969 @@
+/* ============================================================
+   Design Tokens — Warm Paper Minimalist + Light / Dark Themes
+   ============================================================ */
+:root {
+  --font-sans: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI",
+    "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+
+  /* Light Theme (Default Warm Paper) */
+  --bg: #f7f4ee;
+  --surface: #ffffff;
+  --surface-subtle: #f3efe7;
+  --surface-hover: #efeae0;
+  --border: #e8e2d6;
+  --border-strong: #d9d1c2;
+  --text-primary: #1f2328;
+  --text-secondary: #686d75;
+  --text-muted: #989ca3;
+  --track: #ede8de;
+  --shadow-card: 0 2px 16px rgba(31, 35, 40, 0.045),
+    0 1px 2px rgba(31, 35, 40, 0.03);
+  --shadow-btn: 0 4px 12px rgba(214, 82, 76, 0.22);
+
+  /* Accent: Focus (Tomato Red) */
+  --accent: #d6524c;
+  --accent-hover: #c34540;
+  --accent-soft: rgba(214, 82, 76, 0.1);
+  --accent-border: rgba(214, 82, 76, 0.24);
+  --accent-on: #ffffff;
+  --danger: #cf4642;
+
+  /* Geometry */
+  --radius-card: 20px;
+  --radius-control: 12px;
+  --radius-pill: 999px;
+  --transition-fast: 160ms cubic-bezier(0.2, 0.8, 0.2, 1);
+  --transition-med: 260ms cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+/* Break Mode Accent (Sage Green) — Light */
+html[data-mode="break"] {
+  --accent: #46886d;
+  --accent-hover: #3b765e;
+  --accent-soft: rgba(70, 136, 109, 0.11);
+  --accent-border: rgba(70, 136, 109, 0.26);
+  --shadow-btn: 0 4px 12px rgba(70, 136, 109, 0.22);
+}
+
+/* Dark Theme */
+html[data-theme="dark"] {
+  --bg: #141619;
+  --surface: #1d2025;
+  --surface-subtle: #252930;
+  --surface-hover: #2c313a;
+  --border: #2c3038;
+  --border-strong: #3b404b;
+  --text-primary: #ece9e2;
+  --text-secondary: #9a9fa8;
+  --text-muted: #6d727c;
+  --track: #2a2e36;
+  --shadow-card: 0 4px 24px rgba(0, 0, 0, 0.28);
+
+  /* Focus Accent — Dark */
+  --accent: #e56b65;
+  --accent-hover: #ec7c76;
+  --accent-soft: rgba(229, 107, 101, 0.15);
+  --accent-border: rgba(229, 107, 101, 0.32);
+  --shadow-btn: 0 4px 14px rgba(229, 107, 101, 0.24);
+  --danger: #eb6a65;
+}
+
+/* Break Mode Accent (Sage Green) — Dark */
+html[data-theme="dark"][data-mode="break"] {
+  --accent: #60aa8b;
+  --accent-hover: #70b799;
+  --accent-soft: rgba(96, 170, 139, 0.15);
+  --accent-border: rgba(96, 170, 139, 0.32);
+  --shadow-btn: 0 4px 14px rgba(96, 170, 139, 0.22);
+}
+
+/* ============================================================
+   Base Reset
+   ============================================================ */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+  min-height: 100%;
+}
+
+body {
+  font-family: var(--font-sans);
+  background-color: var(--bg);
+  color: var(--text-primary);
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  transition: background-color var(--transition-med), color var(--transition-med);
+}
+
+button,
+input {
+  font-family: inherit;
+  color: inherit;
+}
+
+button {
+  cursor: pointer;
+  border: none;
+  background: none;
+}
+
+button:focus-visible,
+input:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+[hidden] {
+  display: none !important;
+}
+
+/* ============================================================
+   App Shell & Topbar
+   ============================================================ */
+.app-shell {
+  max-width: 980px;
+  margin: 0 auto;
+  padding: 28px 24px 44px;
+  min-height: 100dvh;
+  display: flex;
+  flex-direction: column;
+}
+
+.topbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  margin-bottom: 24px;
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-width: 0;
+}
+
+.brand-mark {
+  width: 11px;
+  height: 11px;
+  border-radius: 50%;
+  background-color: var(--accent);
+  box-shadow: 0 0 0 4px var(--accent-soft);
+  flex-shrink: 0;
+  transition: background-color var(--transition-med), box-shadow var(--transition-med);
+}
+
+.brand-text {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.brand-title {
+  margin: 0;
+  font-size: 1.125rem;
+  font-weight: 650;
+  letter-spacing: -0.02em;
+}
+
+.brand-divider {
+  color: var(--text-muted);
+}
+
+.brand-date {
+  font-size: 0.9rem;
+  color: var(--text-secondary);
+}
+
+.topbar-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.icon-btn {
+  width: 40px;
+  height: 40px;
+  border-radius: var(--radius-control);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--text-secondary);
+  background-color: var(--surface);
+  border: 1px solid var(--border);
+  transition: background-color var(--transition-fast),
+    color var(--transition-fast),
+    border-color var(--transition-fast),
+    transform var(--transition-fast);
+}
+
+.icon-btn:hover {
+  color: var(--text-primary);
+  background-color: var(--surface-subtle);
+  border-color: var(--border-strong);
+}
+
+.icon-btn:active {
+  transform: scale(0.96);
+}
+
+.icon-btn .icon {
+  width: 18px;
+  height: 18px;
+}
+
+/* Sound & Theme Icon Toggles */
+#soundToggleBtn[aria-pressed="true"] .icon-sound-off,
+#soundToggleBtn[aria-pressed="false"] .icon-sound-on {
+  display: none;
+}
+
+#soundToggleBtn[aria-pressed="false"] {
+  color: var(--text-muted);
+}
+
+html[data-theme="light"] .icon-sun,
+html[data-theme="dark"] .icon-moon {
+  display: none;
+}
+
+/* ============================================================
+   Main Workspace Grid
+   ============================================================ */
+.workspace {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.12fr);
+  gap: 24px;
+  align-items: stretch;
+  flex: 1;
+}
+
+.card {
+  background-color: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-card);
+  box-shadow: var(--shadow-card);
+  padding: 28px;
+  display: flex;
+  flex-direction: column;
+  transition: background-color var(--transition-med),
+    border-color var(--transition-med),
+    box-shadow var(--transition-med);
+}
+
+/* ============================================================
+   Timer Card (Left Column)
+   ============================================================ */
+.timer-card {
+  justify-content: space-between;
+  gap: 22px;
+}
+
+.mode-tabs {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 6px;
+  padding: 5px;
+  background-color: var(--surface-subtle);
+  border-radius: 14px;
+}
+
+.mode-tab {
+  min-height: 40px;
+  padding: 8px 12px;
+  border-radius: 10px;
+  font-size: 0.92rem;
+  font-weight: 550;
+  color: var(--text-secondary);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  transition: background-color var(--transition-fast),
+    color var(--transition-fast),
+    box-shadow var(--transition-fast);
+}
+
+.mode-tab:hover:not(.is-active) {
+  color: var(--text-primary);
+}
+
+.mode-tab.is-active {
+  background-color: var(--surface);
+  color: var(--accent);
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.06);
+}
+
+.tab-duration {
+  font-size: 0.82rem;
+  font-variant-numeric: tabular-nums;
+  opacity: 0.78;
+}
+
+.timer-stage {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 22px;
+  padding: 4px 0;
+}
+
+.timer-dial {
+  position: relative;
+  width: 244px;
+  height: 244px;
+  display: grid;
+  place-items: center;
+}
+
+.timer-svg {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+.timer-track {
+  fill: none;
+  stroke: var(--track);
+  stroke-width: 7;
+  transition: stroke var(--transition-med);
+}
+
+.timer-progress {
+  fill: none;
+  stroke: var(--accent);
+  stroke-width: 7;
+  stroke-linecap: round;
+  transition: stroke-dashoffset 220ms linear, stroke var(--transition-med);
+}
+
+.timer-readout {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  pointer-events: none;
+}
+
+.timer-digits {
+  font-size: 3.35rem;
+  font-weight: 650;
+  letter-spacing: -0.03em;
+  line-height: 1.05;
+  font-variant-numeric: tabular-nums;
+  color: var(--text-primary);
+}
+
+.timer-status {
+  margin-top: 8px;
+  font-size: 0.86rem;
+  font-weight: 500;
+  color: var(--text-secondary);
+  letter-spacing: 0.02em;
+}
+
+/* Completion Banner */
+.completion-banner {
+  width: 100%;
+  padding: 12px 14px;
+  border-radius: 14px;
+  background-color: var(--accent-soft);
+  border: 1px solid var(--accent-border);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
+  animation: bannerIn 240ms cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+@keyframes bannerIn {
+  from {
+    opacity: 0;
+    transform: translateY(-6px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.completion-info {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+}
+
+.completion-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background-color: var(--accent);
+  flex-shrink: 0;
+}
+
+.completion-text {
+  font-size: 0.88rem;
+  font-weight: 550;
+  color: var(--text-primary);
+}
+
+.completion-actions {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin-left: auto;
+}
+
+.btn-banner-action {
+  padding: 7px 12px;
+  border-radius: 9px;
+  background-color: var(--accent);
+  color: var(--accent-on);
+  font-size: 0.82rem;
+  font-weight: 550;
+  transition: background-color var(--transition-fast), transform var(--transition-fast);
+}
+
+.btn-banner-action:hover {
+  background-color: var(--accent-hover);
+}
+
+.btn-banner-close {
+  width: 28px;
+  height: 28px;
+  border-radius: 8px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--text-secondary);
+  transition: background-color var(--transition-fast), color var(--transition-fast);
+}
+
+.btn-banner-close:hover {
+  background-color: rgba(0, 0, 0, 0.06);
+  color: var(--text-primary);
+}
+
+.btn-banner-close svg {
+  width: 14px;
+  height: 14px;
+}
+
+/* Primary & Secondary Timer Buttons */
+.timer-controls {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  width: 100%;
+}
+
+.btn {
+  min-height: 46px;
+  padding: 0 22px;
+  border-radius: var(--radius-control);
+  font-size: 0.95rem;
+  font-weight: 600;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  transition: background-color var(--transition-fast),
+    border-color var(--transition-fast),
+    color var(--transition-fast),
+    box-shadow var(--transition-fast),
+    transform var(--transition-fast);
+}
+
+.btn:active {
+  transform: scale(0.98);
+}
+
+.btn-icon {
+  width: 16px;
+  height: 16px;
+  flex-shrink: 0;
+}
+
+.btn-primary {
+  flex: 1;
+  max-width: 196px;
+  background-color: var(--accent);
+  color: var(--accent-on);
+  box-shadow: var(--shadow-btn);
+}
+
+.btn-primary:hover {
+  background-color: var(--accent-hover);
+}
+
+.btn-primary .icon-pause {
+  display: none;
+}
+
+.btn-primary.is-running .icon-play {
+  display: none;
+}
+
+.btn-primary.is-running .icon-pause {
+  display: block;
+}
+
+.btn-secondary {
+  padding: 0 18px;
+  background-color: var(--surface-subtle);
+  color: var(--text-secondary);
+  border: 1px solid var(--border);
+}
+
+.btn-secondary:hover {
+  background-color: var(--surface-hover);
+  color: var(--text-primary);
+  border-color: var(--border-strong);
+}
+
+/* Daily Pomodoro Footer Stats */
+.pomo-stats {
+  padding-top: 18px;
+  border-top: 1px solid var(--border);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.pomo-stats-label {
+  font-size: 0.88rem;
+  color: var(--text-secondary);
+}
+
+.pomo-stats-value {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.pomo-dots {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+}
+
+.pomo-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background-color: var(--accent);
+  opacity: 0.88;
+}
+
+.pomo-count {
+  font-size: 0.94rem;
+  font-weight: 650;
+  font-variant-numeric: tabular-nums;
+  color: var(--text-primary);
+}
+
+/* ============================================================
+   Todo Card (Right Column)
+   ============================================================ */
+.todo-card {
+  gap: 16px;
+  min-height: 520px;
+}
+
+.todo-header {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.card-title {
+  margin: 0;
+  font-size: 1.08rem;
+  font-weight: 650;
+  letter-spacing: -0.01em;
+}
+
+.todo-summary {
+  font-size: 0.85rem;
+  color: var(--text-secondary);
+  font-variant-numeric: tabular-nums;
+}
+
+.todo-form {
+  display: flex;
+  gap: 8px;
+}
+
+.todo-input {
+  flex: 1;
+  min-width: 0;
+  min-height: 44px;
+  padding: 10px 14px;
+  border-radius: var(--radius-control);
+  border: 1px solid var(--border);
+  background-color: var(--surface-subtle);
+  font-size: 0.95rem;
+  color: var(--text-primary);
+  transition: background-color var(--transition-fast),
+    border-color var(--transition-fast);
+}
+
+.todo-input::placeholder {
+  color: var(--text-muted);
+}
+
+.todo-input:focus {
+  background-color: var(--surface);
+  border-color: var(--accent);
+}
+
+.btn-add {
+  min-height: 44px;
+  padding: 0 18px;
+  background-color: var(--text-primary);
+  color: var(--surface);
+  font-size: 0.9rem;
+  flex-shrink: 0;
+}
+
+.btn-add:hover {
+  opacity: 0.9;
+}
+
+/* Filter Toolbar */
+.todo-toolbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.filter-tabs {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 3px;
+  border-radius: 10px;
+  background-color: var(--surface-subtle);
+}
+
+.filter-tab {
+  min-height: 32px;
+  padding: 4px 12px;
+  border-radius: 7px;
+  font-size: 0.83rem;
+  font-weight: 500;
+  color: var(--text-secondary);
+  transition: background-color var(--transition-fast), color var(--transition-fast);
+}
+
+.filter-tab:hover:not(.is-active) {
+  color: var(--text-primary);
+}
+
+.filter-tab.is-active {
+  background-color: var(--surface);
+  color: var(--text-primary);
+  font-weight: 600;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.06);
+}
+
+.btn-text {
+  font-size: 0.82rem;
+  font-weight: 500;
+  color: var(--text-secondary);
+  padding: 6px 8px;
+  border-radius: 8px;
+  transition: color var(--transition-fast), background-color var(--transition-fast);
+}
+
+.btn-text:hover {
+  color: var(--danger);
+  background-color: var(--surface-subtle);
+}
+
+/* Todo List Area */
+.todo-list-wrap {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  min-height: 220px;
+  max-height: 390px;
+  overflow-y: auto;
+  margin-right: -6px;
+  padding-right: 6px;
+}
+
+.todo-list-wrap::-webkit-scrollbar {
+  width: 5px;
+}
+
+.todo-list-wrap::-webkit-scrollbar-thumb {
+  background-color: var(--border-strong);
+  border-radius: 99px;
+}
+
+.todo-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.todo-item {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 10px 10px 12px;
+  border-radius: 12px;
+  border: 1px solid transparent;
+  background-color: transparent;
+  transition: background-color var(--transition-fast),
+    border-color var(--transition-fast);
+}
+
+.todo-item:hover {
+  background-color: var(--surface-subtle);
+}
+
+.todo-item.is-editing {
+  background-color: var(--surface-subtle);
+  border-color: var(--accent-border);
+}
+
+/* Custom Checkbox Button */
+.todo-check {
+  width: 22px;
+  height: 22px;
+  border-radius: 7px;
+  border: 1.8px solid var(--border-strong);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  background-color: var(--surface);
+  color: transparent;
+  transition: background-color var(--transition-fast),
+    border-color var(--transition-fast),
+    color var(--transition-fast),
+    transform var(--transition-fast);
+}
+
+.todo-check:hover {
+  border-color: var(--accent);
+}
+
+.todo-check svg {
+  width: 13px;
+  height: 13px;
+}
+
+.todo-item.is-completed .todo-check {
+  background-color: var(--accent);
+  border-color: var(--accent);
+  color: var(--accent-on);
+}
+
+.todo-text {
+  flex: 1;
+  min-width: 0;
+  font-size: 0.94rem;
+  line-height: 1.45;
+  color: var(--text-primary);
+  word-break: break-word;
+  cursor: text;
+  user-select: none;
+  transition: color var(--transition-fast), opacity var(--transition-fast);
+}
+
+.todo-item.is-completed .todo-text {
+  text-decoration: line-through;
+  color: var(--text-muted);
+}
+
+.todo-edit-input {
+  flex: 1;
+  min-width: 0;
+  min-height: 32px;
+  padding: 4px 8px;
+  border-radius: 8px;
+  border: 1px solid var(--accent);
+  background-color: var(--surface);
+  font-size: 0.94rem;
+  color: var(--text-primary);
+}
+
+.todo-item-actions {
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+  flex-shrink: 0;
+  opacity: 0;
+  transition: opacity var(--transition-fast);
+}
+
+.todo-item:hover .todo-item-actions,
+.todo-item:focus-within .todo-item-actions,
+.todo-item.is-editing .todo-item-actions {
+  opacity: 1;
+}
+
+.todo-action-btn {
+  width: 32px;
+  height: 32px;
+  border-radius: 8px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--text-muted);
+  transition: background-color var(--transition-fast), color var(--transition-fast);
+}
+
+.todo-action-btn:hover {
+  background-color: var(--surface-hover);
+  color: var(--text-primary);
+}
+
+.todo-action-btn.is-delete:hover {
+  color: var(--danger);
+}
+
+.todo-action-btn svg {
+  width: 15px;
+  height: 15px;
+}
+
+/* Empty State */
+.todo-empty {
+  margin: auto 0;
+  padding: 44px 16px;
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+}
+
+.empty-icon {
+  width: 34px;
+  height: 34px;
+  color: var(--text-muted);
+  opacity: 0.65;
+  margin-bottom: 4px;
+}
+
+.empty-title {
+  margin: 0;
+  font-size: 0.95rem;
+  font-weight: 550;
+  color: var(--text-secondary);
+}
+
+.empty-hint {
+  margin: 0;
+  font-size: 0.83rem;
+  color: var(--text-muted);
+}
+
+/* ============================================================
+   Responsive — Mobile & Touch Devices
+   ============================================================ */
+@media (hover: none) {
+  .todo-item-actions {
+    opacity: 0.82;
+  }
+}
+
+@media (max-width: 839px) {
+  .app-shell {
+    padding: 18px 14px 32px;
+  }
+
+  .topbar {
+    margin-bottom: 16px;
+  }
+
+  .workspace {
+    grid-template-columns: 1fr;
+    gap: 16px;
+  }
+
+  .card {
+    padding: 20px 18px;
+    border-radius: 18px;
+  }
+
+  .timer-dial {
+    width: 216px;
+    height: 216px;
+  }
+
+  .timer-digits {
+    font-size: 2.95rem;
+  }
+
+  .todo-card {
+    min-height: 0;
+  }
+
+  .todo-list-wrap {
+    max-height: none;
+    min-height: 160px;
+    margin-right: 0;
+    padding-right: 0;
+  }
+
+  /* Prevent iOS Safari auto-zoom on input focus */
+  .todo-input,
+  .todo-edit-input {
+    font-size: 16px;
+  }
+
+  .todo-item {
+    padding: 10px 6px 10px 8px;
+  }
+
+  .todo-item-actions {
+    opacity: 0.88;
+  }
+
+  .todo-action-btn {
+    width: 38px;
+    height: 38px;
+  }
+
+  .filter-tab {
+    min-height: 36px;
+    padding: 6px 12px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}
